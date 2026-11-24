@@ -1,0 +1,75 @@
+/* SureSeat legal pages. No fonts, scripts or trackers from elsewhere. */
+:root {
+  --navy: #0d2b55;
+  --teal: #0b7a66;
+  --text: #1f2a37;
+  --muted: #5b6676;
+  --line: #e2e8f0;
+  --tint: #f6f8fb;
+  --warn-bg: #fff4e0;
+  --warn: #8a5000;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans",
+    "Noto Sans Arabic", Tahoma, sans-serif;
+  color: var(--text);
+  background: #fff;
+}
+header {
+  background: linear-gradient(135deg, #0d2b55, #16407a);
+  color: #fff;
+  padding: 20px 16px 24px;
+}
+header .wrap, main, footer { max-width: 760px; margin: 0 auto; }
+header a { color: #fff; }
+.brand { font-weight: 700; font-size: 18px; text-decoration: none; }
+nav.lang { float: inline-end; font-size: 14px; }
+nav.lang a { margin-inline-start: 12px; color: #c9d8ec; }
+nav.lang a[aria-current] { color: #fff; font-weight: 700; text-decoration: none; }
+h1 { font-size: 28px; line-height: 1.25; margin: 16px 0 4px; }
+.meta { color: #c9d8ec; font-size: 14px; margin: 0; }
+main { padding: 8px 16px 32px; }
+h2 { font-size: 20px; color: var(--navy); margin: 32px 0 8px; }
+h3 { font-size: 17px; margin: 20px 0 4px; }
+p, li { max-width: 68ch; }
+ul { padding-inline-start: 22px; }
+li { margin: 4px 0; }
+a { color: var(--teal); }
+.notice {
+  background: var(--tint);
+  border-inline-start: 4px solid var(--teal);
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin: 16px 0;
+}
+.warn { background: var(--warn-bg); border-color: var(--warn); }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 15px; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: start; vertical-align: top; }
+th { background: var(--tint); }
+.button {
+  display: inline-block;
+  background: var(--teal);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  margin: 8px 0;
+}
+.toc { columns: 2; column-gap: 32px; padding-inline-start: 18px; }
+footer {
+  border-top: 1px solid var(--line);
+  padding: 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+footer a { color: var(--muted); }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+@media (max-width: 560px) {
+  .toc { columns: 1; }
+  nav.lang { float: none; display: block; margin-bottom: 8px; }
+  nav.lang a:first-child { margin-inline-start: 0; }
+}
