@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>SureSeat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!--
+  The page SureSeat's e-mails link to (confirm an address, reset a password).
+  Mail apps don't open custom schemes, so the e-mail holds this https link
+  and this page hands the one-time code to the app (sureseat://auth?...),
+  which checks it with Supabase. The code comes after "#", which browsers
+  never send to the server. The page itself sends nothing anywhere: no
+  request, no tracker, no external file; the only script is below, and it
+  only reads this page's own address.
+-->
+<header><div class="wrap">
+  <span class="brand">SureSeat</span>
+  <h1 id="title">Ouvrir SureSeat</h1>
+</div></header>
+<main>
+  <p id="body">Touchez le bouton pour continuer dans l'application.</p>
+  <p><a id="open" class="button" href="#">Ouvrir l'application</a></p>
+  <p id="hint" class="meta">Ouvrez ce lien sur le téléphone où SureSeat est installé.</p>
+</main>
+<script>
+(function () {
+  var texts = {
+    fr: { title: 'Ouvrir SureSeat', body: "Touchez le bouton pour continuer dans l'application.",
+          open: "Ouvrir l'application", hint: 'Ouvrez ce lien sur le téléphone où SureSeat est installé.',
+          bad: 'Ce lien est incomplet. Demandez un nouvel e-mail dans l\'application.' },
+    en: { title: 'Open SureSeat', body: 'Tap the button to continue in the app.',
+          open: 'Open the app', hint: 'Open this link on the phone where SureSeat is installed.',
+          bad: 'This link is incomplete. Ask for a new email in the app.' },
+    ar: { title: 'فتح SureSeat', body: 'اضغط على الزر للمتابعة في التطبيق.',
+          open: 'فتح التطبيق', hint: 'افتح هذا الرابط على الهاتف المثبّت عليه SureSeat.',
+          bad: 'هذا الرابط غير مكتمل. اطلب رسالة جديدة من التطبيق.' }
+  };
+  // Another link opened in the same tab changes only the part after "#".
+  window.addEventListener('hashchange', function () { location.reload(); });
+  var q = new URLSearchParams(location.hash.slice(1));
+  // Only these three; "lang=constructor" in the address must not pick an object's own method.
+  var lang = ['fr', 'en', 'ar'].indexOf(q.get('lang')) >= 0 ? q.get('lang') : 'fr';
+  var t = texts[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('title').textContent = t.title;
+  document.getElementById('body').textContent = t.body;
+  document.getElementById('open').textContent = t.open;
+  document.getElementById('hint').textContent = t.hint;
+  var type = q.get('type');
+  var hash = q.get('token_hash') || '';
+  var ok = (type === 'signup' || type === 'recovery') && /^[A-Za-z0-9_-]{8,200}$/.test(hash);
+  if (!ok) {
+    document.getElementById('body').textContent = t.bad;
+    document.getElementById('open').style.display = 'none';
+    return;
+  }
+  var link = 'sureseat://auth?type=' + type + '&token_hash=' + encodeURIComponent(hash);
+  document.getElementById('open').href = link;
+  location.replace(link);
+})();
+</script>
+</body>
+</html>
